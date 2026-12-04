@@ -1,5 +1,7 @@
 # AI-Powered Collaborative Trip Planner
 
+> **Portfolio copy:** This is a snapshot of a five-person University of Sydney course project. The original repository and its commit history remain on the university GitHub; this copy starts with one import commit, so its GitHub contributor count does not represent the team's contributions. Junyang Chen worked on the map, concurrency, and React application skeleton, as described in the project documentation.
+
 **ELEC5619 Object-Oriented Application Frameworks — Semester 2**
 
 |                 |                                                                    |
