@@ -1,0 +1,189 @@
+@startuml use-case-diagram
+'==============================================================
+' AI-Powered Collaborative Trip Planner
+' ELEC5619_Practical05_Group_3
+'
+' Generated from Use-Case-Specification.md — keep the two in sync.
+' Concurrency is epic C (UC-C1..UC-C3), not an exception flow. See spec S10.
+' Alias suffixes map to the specification's use case IDs:
+'   UCA1 = UC-A1, UCT1 = UC-T1, UCI1 = UC-I1, and so on.
+'==============================================================
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam ArrowColor #444444
+
+'--------------------------------------------------------------
+' Human actors
+' Generalisation: Registered User -> Trip Member -> Trip Owner
+' Trip Owner's exclusive capabilities: revoke invitation link (UCT2 A2), remove member (UCT5).
+' UCT6 Leave Trip is a member capability, not an owner one — the owner cannot leave their own trip.
+'--------------------------------------------------------------
+actor "Visitor"         as visitor
+actor "Registered User" as user
+actor "Trip Member"     as member
+actor "Trip Owner"      as owner
+
+user   <|-- member
+member <|-- owner
+
+'--------------------------------------------------------------
+' System boundary
+'--------------------------------------------------------------
+rectangle "AI-Powered Collaborative Trip Planner" {
+  ' Accounts
+  usecase "Register" as UCA1
+  usecase "Log In"   as UCA2
+
+  ' Trips
+  usecase "Create Trip"   as UCT1
+  usecase "Invite Member" as UCT2
+  usecase "View Trip"     as UCT3
+  usecase "Join Trip"     as UCT4
+  usecase "Remove Member" as UCT5
+  usecase "Leave Trip"    as UCT6
+
+  ' Trips — choosing a destination (Sprint 3)
+  usecase "Suggest Trending\nDestinations"  as UCT7
+  usecase "Recommend Destinations"         as UCT10
+
+  ' Trips — imagery (Sprint 3)
+  usecase "Set a Trip\nCover Image" as UCT8
+  usecase "Share a Trip Album"      as UCT9
+
+  ' Itinerary
+  usecase "Add Activity"     as UCI1
+  usecase "Edit Activity"    as UCI2
+  usecase "Reorder Activity" as UCI3
+  usecase "Delete Activity"  as UCI4
+
+  ' Map
+  usecase "View Daily Itinerary\non Interactive Map"      as UCM1
+  usecase "Search Places and\nAutocomplete POI"        as UCM2
+  usecase "Geocode and Cache\nPOI Metadata"            as UCM3
+
+  ' Weather
+  usecase "Check Weather" as UCW1
+
+  ' AI
+  usecase "Generate Draft Itinerary" as UCD1
+  usecase "Review Itinerary"         as UCR1
+
+  ' Concurrency
+  usecase "Optimistic Concurrency\nControl for Itinerary Editing" as UCC1
+  usecase "Conflict Resolution UI"                                as UCC2
+  usecase "Real-Time Edit Presence\n& Notification Badge"         as UCC3
+
+  ' Expenses & Budget
+  usecase "Record Expense"      as UCE1
+  usecase "Calculate Share"     as UCE2
+  usecase "Settle Up"           as UCE3
+  usecase "View Budget Summary" as UCB1
+}
+
+'--------------------------------------------------------------
+' External system actors
+' All calls originate from the back end.
+'--------------------------------------------------------------
+actor "Map / POI Service"     as mapSvc
+actor "Weather Service"       as weatherSvc
+actor "LLM Service"           as llmSvc
+actor "Trending Data Service" as trendSvc
+
+'--------------------------------------------------------------
+' Actor associations
+' UCM3, UCE2 and UCC1 have no human actor — reached only by <<include>>.
+'--------------------------------------------------------------
+visitor --> UCA1
+user    --> UCA2
+user    --> UCT1
+user    --> UCT4
+user    --> UCT7
+user    --> UCT10
+member  --> UCT2
+owner   --> UCT2 : revoke (A2)
+owner   --> UCT5
+owner   --> UCT8
+member  --> UCT6
+member  --> UCT9
+
+member --> UCT3
+member --> UCI1
+member --> UCI2
+member --> UCI3
+member --> UCI4
+member --> UCM1
+member --> UCM2
+member --> UCW1
+member --> UCD1
+member --> UCR1
+member --> UCE1
+member --> UCE3
+member --> UCB1
+member --> UCC2
+member --> UCC3
+
+'--------------------------------------------------------------
+' External service associations
+'--------------------------------------------------------------
+UCM1 --> mapSvc
+UCM3 --> mapSvc
+UCW1 --> weatherSvc
+UCD1 --> llmSvc
+UCR1 --> llmSvc
+UCT7 --> trendSvc
+UCT10 --> llmSvc
+
+'--------------------------------------------------------------
+' Include relationships (base ..> included)
+'--------------------------------------------------------------
+UCM2 ..> UCM3 : <<include>>
+UCD1 ..> UCM3 : <<include>>
+UCR1 ..> UCW1 : <<include>>
+UCE1 ..> UCE2 : <<include>>
+
+' UCC1 is the shared concurrency mechanism: drawn once, four arrows into it.
+UCI2 ..> UCC1 : <<include>>
+UCI3 ..> UCC1 : <<include>>
+UCI4 ..> UCC1 : <<include>>
+UCD1 ..> UCC1 : <<include>>
+
+'--------------------------------------------------------------
+' Extend relationships (extension ..> base)
+'--------------------------------------------------------------
+UCW1 ..> UCT3 : <<extend>>
+UCM1 ..> UCT3 : <<extend>>
+UCM2 ..> UCI1 : <<extend>>
+
+' Both are optional behaviour on the creation form: a trip is created without
+' either (UC-T7 AC-T35, UC-T8 A1). UC-T10 gets no arrow -- see the legend.
+UCT7 ..> UCT1 : <<extend>>
+UCT8 ..> UCT1 : <<extend>>
+
+UCC3 ..> UCT3 : <<extend>>
+UCC2 ..> UCC1 : <<extend>>
+
+'--------------------------------------------------------------
+' Legend
+'--------------------------------------------------------------
+legend bottom
+  |= |= |
+  | <<include>> | The base use case always performs the included one. |
+  | <<extend>> | The extending use case adds optional behaviour to the base. |
+  | Optimistic Concurrency Control | No human actor. Shared mechanism included by every use case that writes to the itinerary. |
+  | Conflict Resolution UI | Extends the control above: reached only when a save is rejected. No merging is performed. |
+  | Geocode and Cache POI Metadata | No human actor. Shared by Search Places and Generate Draft Itinerary. |
+  | Generate Draft Itinerary | Candidate places come from the Map / POI Service, through the included geocoding use case. Where verification is configured, the LLM Service names the places that distinguish the destination and the Map / POI Service locates them; the model never supplies a coordinate. |
+  | Check Weather | Optional when viewing a trip; mandatory when reviewing an itinerary. |
+  | Invite Member | Any member obtains a link (main flow). Only the owner revokes one (A2). |
+  | Remove Member | Owner only. Open for the whole life of the trip, but refused while the member has an unsettled balance or a transfer of theirs is awaiting confirmation or under dispute. |
+  | Leave Trip | Same end state as Remove Member, initiated by the departing member, and held to the same settlement rule so that owing money is not a way out. Deliberately unrelated on the diagram: same outcome, different actor and preconditions. The owner cannot leave. |
+  | Settle Up | Reduces the balances to a minimal set of transfers. The payer marks one as sent, the recipient confirms receipt; settled only once both have. |
+  | Suggest Trending Destinations | Optional on the creation form: shown while the destination field is empty, replaced by place search once typing starts. The trend comes from outside this application; four accounts cannot produce one. |
+  | Recommend Destinations | Deliberately unconnected. Selecting a proposal creates the trip and starts a draft from its outline, but it neither includes nor extends Create Trip or Generate Draft Itinerary: the user may close the draft, and may choose no proposal at all. |
+  | Set a Trip Cover Image | Owner only, optional at creation and replaceable afterwards. |
+  | Share a Trip Album | Member capability. Depends on the cover image's storage, which is an implementation dependency and not a behavioural one, so no arrow. |
+endlegend
+
+@enduml

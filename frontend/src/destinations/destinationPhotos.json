@@ -1,0 +1,44 @@
+{
+  "Sydney": {
+    "imageUrl": "/assets/destinations/sydney.jpg",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg",
+    "credit": "Benh LIEU SONG (Flickr)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Melbourne": {
+    "imageUrl": "/assets/destinations/melbourne.jpg",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Melbourne_skyline_sor.jpg",
+    "credit": "Melbpal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Kyoto": {
+    "imageUrl": "/assets/destinations/kyoto.jpg",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera%2C_Kyoto%2C_November_2016_-02.jpg",
+    "credit": "Martin Falbisoner",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Singapore": {
+    "imageUrl": "/assets/destinations/singapore-marina-bay.jpg",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Panorama_of_Marina_Bay,_Singapore_-_20100722.jpg",
+    "credit": "Brutere (Brian Rutere)",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "Lisbon": {
+    "imageUrl": "/assets/destinations/lisbon.jpg",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Lisboa_-_Portugal_%2852597836992%29.jpg",
+    "credit": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "Paris": {
+    "imageUrl": "/assets/destinations/paris.jpg",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg",
+    "credit": "Yann Caradec from Paris, France",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
+}

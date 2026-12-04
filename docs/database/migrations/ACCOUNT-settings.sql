@@ -1,0 +1,11 @@
+-- Apply to an existing PostgreSQL database BEFORE starting the updated backend.
+BEGIN;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS departure_city VARCHAR(255);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS travel_interests VARCHAR(100);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS has_avatar BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS auth_version BIGINT NOT NULL DEFAULT 0;
+CREATE TABLE IF NOT EXISTS user_avatars (
+    user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    image_data BYTEA NOT NULL
+);
+COMMIT;

@@ -1,0 +1,32 @@
+.design-dialog .member-removal-confirmation { background: transparent; padding: 0; }
+.removal-identity { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+.removal-identity .member-avatar { width: 46px; height: 46px; }
+.removal-identity > div { display: grid; gap: 4px; }
+.removal-identity > div > span, .removal-note, .removal-settled { color: var(--soft); }
+.removal-balance { display: flex; align-items: center; gap: 14px; border-block: 1px solid var(--rule); margin-block: 20px; padding: 20px 0; }
+.removal-balance > svg { flex-shrink: 0; color: var(--accent); }
+.removal-balance > div { display: grid; gap: 5px; }
+.removal-balance > div > span { color: var(--soft); }
+.removal-amount { margin-left: auto; white-space: nowrap; }
+.removal-acknowledgement { display: flex; align-items: flex-start; gap: 12px; line-height: 1.5; }
+.removal-acknowledgement input { width: 18px; height: 18px; flex-shrink: 0; margin-top: 3px; accent-color: var(--accent); }
+.member-removal-actions, .trip-invitation-actions, .leave-trip-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.member-removal-actions { justify-content: flex-end; }
+.member-removal-actions .btn, .trip-invitation-panel .btn, .leave-trip-panel .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 11px 18px; border: 1px solid var(--rule); }
+.trip-invitation-panel .btn.primary { border-color: var(--accent); }
+.btn.member-danger { background: color-mix(in srgb, #c2847a 18%, var(--bg)); border: 1px solid color-mix(in srgb, #d7aca4 55%, var(--rule)); color: var(--text); }
+.btn.member-danger:hover:not(:disabled) { background: color-mix(in srgb, #c2847a 28%, var(--bg)); }
+.btn.member-danger:disabled { opacity: .45; cursor: not-allowed; }
+.member-removal-error, .invitation-error, .leave-trip-error { color: var(--text); border-left: 2px solid #c98f83; padding: 10px 14px; }
+.trip-invitation-panel > h2 { margin-top: 0; }
+.trip-invitation-panel > p, .leave-trip-panel p { line-height: 1.65; }
+.trip-invitation-panel > label { display: block; margin: 24px 0 8px; }
+.invitation-link-field input { width: 100%; min-width: 0; padding: 14px; border: 1px solid var(--rule); background: transparent; color: var(--text); font: inherit; }
+.invitation-confirm, .leave-trip-confirmation { margin-top: 24px; padding: 22px; border: 1px solid var(--rule); }
+.invitation-sharing-note { margin-top: 24px; color: var(--soft); }
+.leave-trip-panel { border-top: 1px solid var(--rule); margin-top: 32px; padding-top: 28px; }
+@media (max-width: 600px) {
+  .removal-balance { align-items: flex-start; flex-wrap: wrap; }
+  .removal-amount { margin-left: 44px; }
+  .member-removal-actions .btn, .trip-invitation-actions .btn { flex: 1 1 auto; justify-content: center; }
+}

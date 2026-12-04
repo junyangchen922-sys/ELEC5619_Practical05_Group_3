@@ -1,0 +1,9 @@
+.trip-edit-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.trip-edit-form input { width: 100%; margin-top: 8px; }
+.trip-edit-guidance { font-size: 14px; line-height: 1.65; }
+.trip-edit-guidance p + p { margin-top: 8px; }
+.trip-edit-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 14px; }
+.hero-trip-caption { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+.hero-meta .hero-trip-caption small { margin: 0; overflow-wrap: anywhere; }
+.hero-meta .hero-edit-trip { font-size: 14px; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 500px) { .trip-edit-dates { grid-template-columns: 1fr; gap: 19px; } .hero-trip-caption { gap: 8px 14px; } }

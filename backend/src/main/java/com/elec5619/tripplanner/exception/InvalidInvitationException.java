@@ -1,0 +1,8 @@
+package com.elec5619.tripplanner.exception;
+
+public class InvalidInvitationException extends RuntimeException {
+
+    public InvalidInvitationException(String message) {
+        super(message);
+    }
+}

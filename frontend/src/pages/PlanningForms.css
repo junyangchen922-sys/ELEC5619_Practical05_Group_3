@@ -1,0 +1,94 @@
+.create-trip-page .allocation-fields {
+  display: block;
+  min-width: 0;
+}
+
+.create-trip-page .allocation-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: .8rem 1rem;
+  color: var(--text);
+  border: 1px solid var(--rule);
+  text-align: left;
+}
+
+.create-trip-page .allocation-toggle > span:last-child {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.create-trip-page .allocation-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.create-trip-page .allocation-optional,
+.create-trip-page .allocation-help {
+  color: var(--soft);
+}
+
+.create-trip-page .allocation-help {
+  margin-block: .75rem;
+}
+
+.create-trip-page .allocation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+  margin-block: 1rem;
+}
+
+.create-trip-page .allocation-grid .create-trip-field,
+.create-trip-page .allocation-grid .money-input,
+.create-trip-page .allocation-grid input {
+  min-width: 0;
+}
+
+.create-trip-page .allocation-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.auth-form .auth-password-field {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.auth-form .auth-password-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 3rem;
+}
+
+.auth-form .auth-password-toggle {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.auth-form .auth-password-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+@media (max-width: 600px) {
+  .create-trip-page .allocation-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

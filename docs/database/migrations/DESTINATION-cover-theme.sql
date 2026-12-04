@@ -1,0 +1,11 @@
+BEGIN;
+-- Additive migration. Existing cover bytes and trip data are preserved.
+ALTER TABLE trips ADD COLUMN IF NOT EXISTS cover_dominant VARCHAR(7);
+ALTER TABLE trips ADD COLUMN IF NOT EXISTS cover_background VARCHAR(7);
+ALTER TABLE trips ADD COLUMN IF NOT EXISTS cover_deep VARCHAR(7);
+ALTER TABLE trips ADD COLUMN IF NOT EXISTS cover_soft VARCHAR(7);
+ALTER TABLE trips ADD COLUMN IF NOT EXISTS cover_accent VARCHAR(7);
+ALTER TABLE trips ADD COLUMN IF NOT EXISTS cover_revision VARCHAR(36);
+ALTER TABLE trips ADD COLUMN IF NOT EXISTS cover_credit_url VARCHAR(2000);
+ALTER TABLE trips ADD COLUMN IF NOT EXISTS cover_credit VARCHAR(2000);
+COMMIT;

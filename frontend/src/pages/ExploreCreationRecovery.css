@@ -1,0 +1,47 @@
+.home-explorer .explore-creation-recovery {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: 1rem;
+  padding: .85rem;
+  border: 1px solid #49443e55;
+  text-align: left;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.home-explorer .explore-creation-recovery p {
+  margin: 0 0 .75rem;
+  overflow-wrap: anywhere;
+}
+
+.home-explorer .explore-creation-recovery [role="alert"]:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.home-explorer .explore-creation-recovery a {
+  text-decoration: underline;
+}
+
+.home-explorer .explore-creation-recovery .btn {
+  margin-top: .85rem;
+  border-color: #49443e88;
+  color: inherit;
+}
+
+.home-explorer .explore-creation-check {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+  margin-top: .85rem;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.home-explorer .explore-creation-check input {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin: .2rem 0 0;
+  accent-color: currentColor;
+}

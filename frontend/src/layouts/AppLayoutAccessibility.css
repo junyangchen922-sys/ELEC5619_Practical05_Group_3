@@ -1,0 +1,5 @@
+.app [inert] { pointer-events: none; }
+.sidebar :focus-visible, .topbar :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 900px) {
+  .sidebar.open { overscroll-behavior: contain; }
+}

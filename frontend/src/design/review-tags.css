@@ -1,0 +1,36 @@
+.review-panel .review-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--deep);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+.review-panel .review-tag-travel_time {
+  background: #d4e0ed;
+  color: #283f59;
+}
+
+.review-panel .review-tag-overloaded_day {
+  background: #ecd9b9;
+  color: #5f4120;
+}
+
+.review-panel .review-tag-weather {
+  background: #d9d4e8;
+  color: #493a61;
+}
+
+.review-panel .review-tag-empty_day {
+  background: var(--accent);
+  color: var(--deep);
+}

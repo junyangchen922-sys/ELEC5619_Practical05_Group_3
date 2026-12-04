@@ -1,0 +1,13 @@
+.trip-delete-warning { padding: 18px 20px; border: 1px solid #efc2b449; border-radius: 3px; background: #efc2b409; font-size: 14px; }
+.trip-delete-warning p + p { margin-top: 10px; color: #efc2b4; }
+.trip-delete-warning strong, .trip-delete-name { overflow-wrap: anywhere; }
+.trip-delete-name { display: block; margin-top: 10px; color: var(--soft); font-size: 15px; user-select: all; }
+.trip-delete-form input { width: 100%; margin-top: 10px; }
+.trip-delete-form .notice { margin: 0; }
+.trip-delete-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 14px; }
+.btn.trip-delete-confirm { background: transparent; border: 1px solid #efc2b48c; color: #efc2b4; }
+.btn.trip-delete-confirm:hover:enabled { background: #efc2b414; border-color: #efc2b4; }
+.trip-delete-area { display: flex; justify-content: space-between; align-items: center; gap: 24px; border-top: 1px solid var(--rule); margin-top: 45px; padding: 24px 0 8px; }
+.trip-delete-area p { color: var(--soft); font-size: 14px; }
+.trip-delete-area .trip-delete-entry { color: #efc2b4; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 500px) { .trip-delete-area { align-items: flex-start; flex-direction: column; gap: 8px; } .trip-delete-actions .btn { flex: 1 1 auto; } }

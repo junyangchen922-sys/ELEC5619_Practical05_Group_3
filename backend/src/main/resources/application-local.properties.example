@@ -1,0 +1,16 @@
+# Copy this file to application-local.properties
+# Do NOT commit application-local.properties
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/tripplanner
+spring.datasource.username=postgres
+spring.datasource.password=YOUR_LOCAL_DATABASE_PASSWORD
+
+weather.api.key=YOUR_WEATHER_API_KEY
+# Uncomment only for file-based credentials; otherwise the environment is used.
+# Configure only the providers you use.
+# The default Claude endpoint is OpenRouter: use an OpenRouter key here.
+# For a direct Anthropic key, also set llm.claude.base-url and llm.claude.model.
+# llm.claude.api-key=
+# llm.gemini.api-key=
+# Existing llm.api.key=<Gemini key> configurations still work when the new
+# Gemini property is blank. A nonblank llm.gemini.api-key takes precedence.
